@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FnSnMPIyki4VcjEgVLAjDZSiJQNVNjcTsH+eRnnzfIk='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="gas-endpoint" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Snylx2Rlbxv++zfZdWJCENl0N8FIJkvMlQf6P7appxk='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="gas-endpoint" content="https://script.google.com/macros/s/AKfycbxPaL1I9QcmS6tZI0zRhbUELjOYfU38zWxPEYnQF83LJFHIc4r3pN_MLGbOJZj_NAbJug/exec">
 <title>園所資料確認｜臺北市學前教育</title>
 <style>
 :root{--bg:#f4f7fc;--ink:#172f54;--sub:#516681;--line:#d9e3ef;--action:#1658c4;--deep:#11479f;--tint:#edf4ff;--bad:#a02531;--ok:#087266;--rad:13px;font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -302,7 +302,7 @@ async function load(){
   loading=false;$('searchBtn').disabled=false;
   if(stage!=='find')return;
   if(r.code==='DIRECTORY'){try{prepare(r.schools);return}catch(_){}}
-  announce(message[r.code]||'無法載入園名，請重新連線。');show('reconnect');alternative('fallback');
+  announce(r.code==='NETWORK'?'目前無法載入園名。請按「重新載入」，或改用備用入口。如顯示需要存取權，請洽承辦人。':message[r.code]||'無法載入園名，請重新連線。');show('reconnect');alternative('fallback');
 }
 function pending(value,label){
   busy=value;$('restart').disabled=value;
