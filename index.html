@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ta1+5xq1InRouB0Y1aH59RU6hSk0sy9+tkZ0avmFO4M='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gjUlad0dzzy2GlXSL0/vH5RO6EnoWlC/bMf8QkwWaM4='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://script.google.com" crossorigin="anonymous">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin="anonymous">
 <meta name="gas-endpoint" content="https://script.google.com/macros/s/AKfycbxxtpkWz2GIn-7xL6pv-BkhPISL1jxj91S4cQAIYT5vjtPczhBn27ex7FsPw0V9QkcHIA/exec">
@@ -210,28 +210,6 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
   .step[aria-current]{text-decoration:underline}
 }
 #findIntro{margin:4px 0 20px}
-#masked{margin-top:14px;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
-#masked b:nth-child(2){grid-area:2/1}
-#masked b+span{margin-top:0}
-#masked b,#mailFinal,#taxFinal{color:var(--ink);font-size:1.24rem;font-weight:750}
-#mailFinal,#emailHint{font-family:Arial,"Microsoft JhengHei",sans-serif}
-#review .dest{display:block;color:var(--deep);margin-top:15px;padding-top:12px;border-top:1px solid #adc5eb;font-weight:750}
-.choices{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:19px}
-.choices .btn{flex:1 1 auto}
-#lostBox p{margin-top:12px}#helpMessage{background:#fff;padding:12px;border-radius:8px;color:var(--ink);user-select:all}
-#copyHelp,#demoDirect,#issued,#copyLink{margin-top:14px}
-textarea{font:inherit;border:2px solid var(--edge);border-radius:10px;padding:12px;width:100%;overflow-wrap:anywhere;word-break:break-all}
-#longMail{margin-top:7px}
-#doneText{font-size:1.08rem}
-#reviewNote{color:#263e5c}
-#edit .fields{margin-top:15px}
-#sentDetail{font-weight:700;color:var(--ink)}
-@media(max-width:780px){
-  #masked{grid-template-columns:minmax(0,1fr)}
-  #masked b+span{margin-top:10px}
-  #masked b,#mailFinal,#taxFinal{font-size:1.12rem}
-  .choices .btn{width:100%}
-}
 @media(max-width:550px){
   #findTitle{font-size:1.12rem}#findIntro{margin:3px 0 14px}
   #schoolPrompt .disc{display:none}
@@ -240,6 +218,49 @@ textarea{font:inherit;border:2px solid var(--edge);border-radius:10px;padding:12
 }
 @media(max-width:380px){html.large .step{font-size:.74rem}}
 @media(max-width:330px){html.large .step{font-size:.66rem}.hero>svg{display:none}}
+#demoBar{margin:0 0 12px}
+#send .school,#prove .school,#edit .school{margin-bottom:14px}
+#review .school{margin:12px 0}
+.address,#mailFinal,#taxFinal,.facts dd{display:block;color:var(--ink);line-height:1.5;font-size:1.17rem;font-weight:750;overflow-wrap:anywhere;min-width:0;white-space:normal}
+.address,#mailFinal{font-family:Arial,"Microsoft JhengHei",sans-serif}
+#chooseMail .well{border:2px solid #c4d2e7;background:#f7faff;margin-top:14px}
+#chooseMail .well.chosen{border-color:var(--action);background:#edf4ff}
+#useOld,#retryHint,#reconnect,#demoOpen,#demoDirect{margin-top:12px}
+#useOld[aria-pressed=true]{background:var(--action);color:white}
+#newNote{margin-top:7px}
+#proofForm,#record{margin-top:16px}
+#record h3{margin-top:20px}
+#tax{max-width:18rem}
+.facts{display:grid;gap:0;margin:12px 0 0;border:1.5px solid #c4d2e7;border-radius:13px;overflow:hidden}
+.facts div{display:grid;grid-template-columns:6rem minmax(0,1fr);padding:12px 16px;align-items:center}
+.facts div+div{border-top:1px solid #d6dfec}
+.facts div:nth-child(odd){background:#f6f9fd}
+.facts dt{color:#3b5577}
+.facts dd{margin:0;font-variant-numeric:tabular-nums}
+#account,#accountValue{letter-spacing:.05em;font-variant-numeric:tabular-nums}
+#confirmAddress .well,#sent .well:not(.warm){border-left:5px solid var(--action)}
+#send .actions,#prove .actions{margin-top:15px}
+#send #demoDirect,#sent #demoOpen{background:#834904;color:white;border-color:#834904}
+#reviewFields+#status{margin-top:8px}
+#status.loading:not(:empty){margin-top:12px}
+#tip{padding-top:12px}
+@media(max-width:650px){
+  .facts div{grid-template-columns:minmax(0,1fr);padding:9px 12px}
+  .address,#mailFinal,#taxFinal,.facts dd{font-size:1.1rem}
+  #chooseMail .well{padding:12px}
+  #send .school{margin-bottom:12px}
+  #useOld{margin-top:8px}
+  #sent .actions{flex-direction:column-reverse}
+}
+.facts div{grid-template-columns:7.7rem minmax(0,1fr);gap:.55rem}
+.facts dt{font-size:1rem;font-weight:650}
+.facts dd small{font-size:.95rem;line-height:1.55;font-weight:500;display:block;color:#455e7e;margin-top:3px}
+#accountValue,#bankCode{font-variant-numeric:tabular-nums;font-family:Arial, sans-serif;overflow-wrap:anywhere}
+#newEmail{font-family:Arial,"Microsoft JhengHei",sans-serif}
+#sampleAccount{font-variant-numeric:tabular-nums}
+#sentTo,#emailHint,#email,#destination{margin-top:.2em}
+@media(max-width:740px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:380px){html.large .facts dd{font-size:1.02rem}html.large #accountValue{letter-spacing:.02em}}
 
 </style>
 </head>
@@ -324,65 +345,129 @@ textarea{font:inherit;border:2px solid var(--edge);border-radius:10px;padding:12
 </div>
 <main>
 <nav aria-label="確認進度"><ol>
-<li class="step" aria-current="step"><b>1</b>找園所</li><li class="step"><b>2</b>開啟資料</li><li class="step"><b>3</b>核對修改</li><li class="step"><b>4</b>完成</li>
+<li class="step" aria-current="step"><b>1</b>找園所</li><li class="step"><b>2</b>確認信箱</li><li class="step"><b>3</b>核對資料</li><li class="step"><b>4</b>完成</li>
 </ol></nav>
 <div class="panel">
 <noscript>請啟用 JavaScript 後重新開啟，才能搜尋和確認園所資料。</noscript>
 <section id="find" tabindex="-1">
 <h2 id="findTitle">請先找出貴園</h2>
-<p id="findIntro" class="desc">只要輸入園名，就能開始核對統一編號和收件信箱。</p>
+<p id="findIntro" class="desc">輸入園名中的 2 個字，點選貴園全名。</p>
 <form id="search" class="search" novalidate>
-<div class="field"><label for="q">園所名稱</label><div class="control"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input id="q" class="with-icon" placeholder="請輸入園名中的 2 個字" maxlength="120" autocomplete="off" enterkeyhint="search" aria-describedby="tip"><button type="button" aria-label="清除園名" id="clear" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div></div>
+<div class="field"><label for="q">園所名稱</label><div class="control"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><input id="q" class="with-icon" placeholder="請輸入園名關鍵字" maxlength="120" autocomplete="off" enterkeyhint="search" aria-describedby="tip"><button type="button" aria-label="清除園名" id="clear" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div></div>
 <div class="field"><label for="district">行政區 <span class="soft">（選填）</span></label><div class="control select"><select id="district"><option value="">所有行政區</option></select><svg class="ico" aria-hidden="true"><use href="#i-down"></use></svg></div></div>
 <button class="btn" id="searchBtn" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg> 搜尋</button>
 </form>
-<div class="hint" id="tip">不必先填統一編號或原來的信箱。</div>
+<div class="hint" id="tip">不必先知道原信箱或統一編號。</div>
 <div id="samples" hidden></div>
 <div id="matches" hidden><div class="count"><strong aria-live="polite" id="total"></strong><span id="pick">請點選貴園</span></div><div id="results"></div><button class="btn secondary" id="more" hidden>顯示更多</button></div>
-<div class="row" id="reconnect" hidden><button type="button" class="text-btn" id="reload">重新載入</button><a id="fallback" hidden target="_top" rel="noreferrer">開啟備用入口</a></div>
+<div id="reconnect" hidden><button type="button" class="btn secondary" id="reload">重新載入園名</button></div>
 </section>
-<section id="send" tabindex="-1" hidden><div class="school"><span class="tag district"></span><strong class="schoolName"></strong><button type="button" id="repick" class="text-btn">重新選擇</button></div>
-<div id="schoolPrompt">
-<div class="card-title"><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></span><h2>這個信箱還能收信嗎？</h2></div>
-<div class="well review-grid" id="masked" aria-live="polite" hidden><span>原登記信箱（部分隱藏）</span><b id="emailHint" dir="ltr"></b><span>統一編號（只顯示末 3 碼）</span><b id="taxHint"></b></div>
-<p class="desc" id="canReceive" hidden>若可收信，請按下方藍色按鈕。點開信中連結，就能看到完整資料，直接修改。</p>
-<div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off" aria-label="保留空白"></div>
-<div class="choices">
-<button id="mailBtn" class="btn" disabled><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg> 寄送驗證信</button>
-<button id="retryHint" class="btn" hidden>再讀取一次</button>
-<button id="unsure" class="btn secondary" aria-expanded="false" aria-controls="lostBox">不認得信箱或無法收信 <svg class="ico" aria-hidden="true"><use href="#i-down"></use></svg></button>
+<section id="send" tabindex="-1" hidden>
+<div class="school"><span class="tag district"></span><strong class="schoolName"></strong><button type="button" id="repick" class="text-btn">重新選擇</button></div>
+<h2>領據要寄到哪個信箱？</h2>
+<p class="desc" id="sendIntro">請選擇原信箱，或直接填入貴園現在能收信的信箱。</p>
+<div id="loadingHint" class="loading well" role="status">正在讀取原信箱提示…</div>
+<button type="button" id="retryHint" class="btn secondary" hidden>重新讀取信箱提示</button>
+<form id="chooseMail" autocomplete="off" novalidate hidden>
+<div class="well" id="oldBox">
+<span id="oldLabel">原登記信箱（部分隱藏）</span><strong id="emailHint" class="address" dir="ltr"></strong>
+<button type="button" class="btn secondary" id="useOld" aria-pressed="false">使用原信箱</button>
 </div>
-<div id="lostBox" class="well warm" hidden tabindex="-1"><h3>不必猜原來的信箱</h3>
-<p>請將下方訊息私訊承辦人。取得貴園的專屬連結後，就能直接查看並修改資料。請勿貼到群組。</p>
-<p id="helpMessage"></p><button type="button" id="copyHelp" class="btn secondary">複製私訊內容</button>
-<span id="demoDirect" hidden></span></div></div>
+<div id="otherBox" class="well">
+<label for="newEmail" id="newLabel">或填入新信箱</label>
+<input type="email" dir="ltr" id="newEmail" placeholder="請填新信箱" autocomplete="off" maxlength="254" inputmode="email" spellcheck="false" autocapitalize="none" aria-describedby="mailError newNote">
+<div id="mailError" class="invalid" role="alert"></div>
+<p id="newNote">使用新信箱時，收信後請用園所存摺上的完整帳號核對身分。</p>
+</div>
+<div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off" aria-label="保留空白"></div>
+<div class="actions"><button type="submit" class="btn" id="mailBtn">下一步，核對信箱 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+</form>
+
+</section>
+<section id="confirmAddress" tabindex="-1" hidden>
+<div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
+<h2>要寄確認信到這裡嗎？</h2>
+<div class="well"><span id="destinationType"></span><strong class="address" id="destination" dir="ltr"></strong></div>
+<p class="desc">請確認貴園可以收信。完成資料核對後，領據也會寄到這個信箱。</p>
+<div class="actions"><button id="backAddress" class="text-btn">返回更改</button><button class="btn" id="confirmMail"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg> 寄送確認信</button></div>
 </section>
 <section id="sent" tabindex="-1" hidden>
-<div class="card-title"><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></span><h2 id="sentTitle">請到信箱收信</h2></div>
-<p class="desc" id="sentDetail"></p>
-<div class="well"><p>請找主旨含「領據寄送資料確認」的信，在 <strong>30 分鐘內</strong> 點選連結，免輸入驗證碼。領據會另行寄送。</p><p id="checkSpam">找不到信件時，請先查看垃圾郵件匣。</p></div>
-<div class="actions"><button class="text-btn help-lost">沒收到信？</button><button class="btn secondary" id="resend">重新寄送</button><span id="demoOpen" hidden></span></div>
+<div class="card-title"><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></span><h2>請到信箱收信</h2></div>
+<p class="desc schoolName"></p>
+<div class="well"><span id="sentLabel">確認信已寄到</span><strong class="address" id="sentTo" dir="ltr"></strong></div>
+<p class="desc">請在 <strong>30 分鐘內</strong>點開最新一封確認信中的連結，繼續核對園所資料。不必輸入驗證碼。</p>
+
+<p class="well warm">還沒收到信嗎？請先查看垃圾郵件匣。原信箱無法使用時，可以改用新信箱。</p>
+<div class="actions"><button id="resend" class="text-btn">重新寄送</button><button class="btn secondary" id="changeAddress">改用其他信箱</button></div>
 </section>
+<section id="opening" tabindex="-1" hidden><h2 class="loading" id="openingTitle">正在開啟資料…</h2></section>
+<section id="prove" tabindex="-1" hidden>
+<div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
+<h2>請用園所存摺核對身分</h2>
+<p class="desc">您選擇了新信箱。為保護園所資料，請查看貴園收款用的存摺，輸入完整帳號。</p>
+
+<form id="proofForm" autocomplete="off" novalidate>
+<label for="account">園所存摺帳號</label>
+<input id="account" inputmode="numeric" maxlength="50" autocomplete="off" aria-describedby="proofNote proofError">
+<p class="desc" id="proofNote">請保留開頭的 0。請勿輸入密碼、提款卡卡號或驗證碼。</p>
+<div id="proofError" class="invalid" role="alert"></div>
+<div class="actions"><button class="btn" id="proveBtn">核對帳號，查看資料 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+</form>
+<p class="well warm">找不到存摺或帳號不符時，請私訊承辦人，提供園名和行政區，索取專屬連結。請勿在群組提供帳號。</p>
+</section>
+<section id="edit" tabindex="-1" hidden>
+<div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
+<h2>請核對以下資料</h2>
+<p class="well" id="doneBefore" hidden>貴園先前已完成確認。如資料有變動，請再次核對後送出。</p>
+<div class="well"><span>領據寄送信箱</span><strong id="email" dir="ltr" class="address"></strong></div>
+<form id="record" autocomplete="off" novalidate>
+<label for="tax">統一編號 <span class="soft">（8 碼，可直接修改）</span></label>
+<input id="tax" inputmode="numeric" maxlength="12" autocomplete="off" aria-describedby="taxError zeroNote">
+<div id="taxError" class="invalid" role="alert"></div>
+<p id="zeroNote" class="desc" hidden>原資料不足 8 碼，已在前面補 0。請再核對一次。</p>
+<h3>請逐項核對收款資料</h3>
+<dl class="facts" id="readFields">
+<div><dt>受款人</dt><dd id="payee"></dd></div>
+<div><dt>金融機構代號</dt><dd><span id="bankCode"></span><small id="bankNote" hidden>原表代號不足 7 碼，已在前面補 0，僅供核對。</small></dd></div>
+<div><dt>帳號</dt><dd><span id="accountValue"></span><small>原表帳號以數字儲存，開頭可能省略 0，請對照存摺。</small></dd></div>
+<div><dt>金融機構名稱</dt><dd id="bank"></dd></div>
+<div><dt>分行</dt><dd id="branch"></dd></div>
+</dl>
+<p class="well warm">如果收款資料有誤，請先不要送出。請私訊承辦人，等資料修正後再核對。</p>
+<div class="actions"><button type="button" class="text-btn home">離開並清除資料</button><button type="submit" class="btn" id="save">下一步，最後核對 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+</form>
+</section>
+<section id="review" tabindex="-1" hidden>
+<h2>送出前，請再核對一次</h2>
+<div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
+<div class="well review-grid"><span>統一編號</span><b id="taxFinal"></b><span>領據將寄到</span><b id="mailFinal" class="address" dir="ltr"></b></div>
+<dl class="facts" id="reviewFields"></dl>
+<p class="desc">如有錯誤，請先返回檢查。全部正確再按「確認送出」。</p>
+<div class="actions"><button class="text-btn" id="backEdit">返回檢查</button><button class="btn" id="commit"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg> 確認送出</button></div>
+</section>
+<section id="done" tabindex="-1" hidden><div class="center"><span class="disc ok"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg></span><h2>已完成確認</h2>
+<p class="desc" id="doneText">謝謝您的協助。領據將另行寄到您剛確認的信箱，現在可以關閉此頁面。</p>
+<div class="actions"><button type="button" class="btn secondary home">回到搜尋</button></div></div></section>
+<section id="problem" tabindex="-1" hidden><h2 id="problemTitle">連結暫時無法開啟</h2><p class="desc" id="problemText"></p><div class="actions"><button class="text-btn home">回到搜尋</button><button class="btn" id="retryOpen">再試一次</button></div></section>
 <div id="status" role="status" aria-live="polite" tabindex="-1"></div>
-<div class="row" hidden id="nativeRow"><a id="native" target="_top" rel="noreferrer">改用備用入口</a></div>
 </div>
 </main>
-
-<p class="note"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg> <span id="privacy">請使用園方的驗證信或專屬連結開啟完整資料。</span></p>
-<footer><button type="button" class="help-lost">收不到驗證信？</button><span aria-hidden="true">·</span><button id="restart" type="button">重新搜尋</button></footer>
+<p class="note"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg> <span id="privacy">請勿在群組張貼信箱、帳號、連結或畫面截圖。</span></p>
+<footer><button type="button" class="help-lost">需要協助？</button><span aria-hidden="true">·</span><button id="restart" type="button">重新搜尋</button></footer>
 </div>
 <dialog id="faq" aria-labelledby="faqTitle"><div class="flex"><h2 id="faqTitle">操作說明</h2><button type="button" class="close" aria-label="關閉說明"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
-<div id="instructions"><h3>1. 找到貴園</h3><p>輸入園名中至少 2 個字，核對行政區和完整園名，點選貴園。無須先知道統編或信箱。</p>
-<h3>2. 開啟資料</h3><p>檢查畫面上的信箱提示。可以收信就按「寄送驗證信」，30 分鐘內點開信中連結，再按「查看及修正資料」。已有專屬連結可直接點開。</p>
-<h3>3. 核對或修改</h3><p>在 20 分鐘內核對統編及收件信箱。有錯直接修改，再按「下一步」，確認內容後送出。</p>
-<h3>4. 確認完成</h3><p>若改用新信箱，請到新信箱點開驗證信，再按「確認新信箱並儲存」。看見「已完成確認」才算完成。領據將另行寄送。</p></div>
-<h3>不認得信箱或沒收到信？</h3><p>請先查看垃圾郵件匣。若仍收不到，請私訊承辦人，提供行政區和園名，索取貴園的專屬連結。請勿在群組張貼統編、信箱、連結或畫面截圖。</p>
-<h3>找不到園名或連結打不開？</h3><p>請改用園名中的 2 個字搜尋，並選「所有行政區」。若從 LINE 開啟失敗，請改用手機的 Chrome 或 Safari 開啟原連結。</p>
+<div id="instructions">
+<h3>1. 找園所</h3><p>輸入園名中的 2 個字，點選貴園全名。行政區可以不選。</p>
+<h3>2. 確認信箱</h3><p>原信箱能收信，就按「使用原信箱」。也可以直接填入新信箱。核對地址後寄出確認信，再請在 30 分鐘內點選信中連結。</p>
+<h3>3. 核對資料</h3><p>自行換信箱時，請用園所存摺的完整帳號核對身分。統一編號可以直接修改。收款資料有錯，請先私訊承辦人修正。開啟資料後，請在 20 分鐘內完成核對。</p>
+<h3>4. 完成</h3><p>核對無誤後按「確認送出」。看到「已完成確認」就可以關閉頁面。領據將另行寄送。</p></div>
+<h3>不記得原信箱或收不到信？</h3><p>請先看垃圾郵件匣，也可以改填新信箱。如果無法核對存摺帳號，請私訊承辦人，提供園名、行政區，索取專屬連結。點開後仍須收信確認。</p>
+<h3>資料有誤或找不到園名？</h3><p>請私訊承辦人，提供園名及行政區。請勿將信箱、帳號、統編或專屬連結張貼到群組。</p>
 <button type="button" class="btn close">我知道了</button></dialog>
 <script>
 'use strict';
 (()=>{
-const MODE='github', demo=MODE==='demo', native=MODE==='gas';
+const MODE='github', demo=MODE==='demo';
 const endpoint=document.querySelector('meta[name=gas-endpoint]')?.content.trim()||'';
 const okURL=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(endpoint);
 const $=id=>document.getElementById(id), all=sel=>Array.from(document.querySelectorAll(sel));
@@ -391,19 +476,19 @@ const txt=(id,v)=>$(id).textContent=v;
 const steps=all('.step'), pages=all('main section');
 const ico=id=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');svg.setAttribute('class','ico');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#i-'+id);svg.append(use);return svg};
 let selected=null,index=[],ready=false,loading=false,busy=false,composing=false,limit=7;
-let session='',ticket='',record=null,proposal=null,isAdmin=false,stage='find',timer=0,clock=0,deadline=0,epoch=0;
-let linkTimer=0;
+
+let stage='find',session='',ticket='',invite='',record=null,epoch=0,timer=0,clock=0,deadline=0,chosen='',hint='',proposed='';
 const demoSchools=[];
-const demoStore=new Map();
+
 const message={
-  FORBIDDEN:'請使用部署這個網站的 Google 帳號開啟承辦人入口。',
+
   SETUP:'服務尚未完成設定，請稍後再試或聯絡承辦人。',
   UNAVAILABLE:'服務暫時無法使用，請稍後再試。若剛送出資料，請重新核對結果。',
   BUSY:'目前使用人數較多，請稍候幾秒再試。',
-  QUOTA:'今日可寄送的驗證信已達上限，請稍後再試或洽承辦人。',
+  QUOTA:'今日可寄送的確認信已達上限，請稍後再試或洽承辦人。',
   DAILY:'本園或此信箱的寄信次數已達上限。請查看最近一封信，或稍後再試。',
   MAIL_ERROR:'目前無法確認信件是否寄出。請先查看信箱，2 分鐘後可重新申請。',
-  STALE:'原表資料已有異動，為避免覆蓋最新紀錄，請重新搜尋園所並申請驗證信。',
+  STALE:'原表資料已有異動，為避免覆蓋最新紀錄，請重新搜尋園所並申請確認信。',
   EXPIRED:'連結已失效、逾時或已使用。請重新搜尋園所，並使用最新一封信件。',
   REVIEW:'這筆登記資料需要人工核對，請循原通知方式聯絡承辦人。',
   CONFLICT:'此統一編號需由承辦人核對，請檢查輸入內容或洽承辦人。',
@@ -415,9 +500,9 @@ function announce(s='',isBusy=false){
   if(s&&!isBusy){$('status').focus({preventScroll:true}); $('status').scrollIntoView({block:'nearest'});}
 }
 function page(id,n,focus=true){
-  stage=id;announce();show('nativeRow',false);
-  txt('privacy',n===4?'如使用共用裝置，完成後請關閉此頁面。':n===3?'請勿轉寄驗證連結，離開前請關閉此頁面。':'請使用園方的驗證信或專屬連結開啟完整資料。');
-  if(isAdmin)txt('privacy','僅供承辦人使用。請勿將連結張貼到群組。');
+  stage=id;announce();
+  txt('privacy',n===4?'如使用共用裝置，完成後請關閉此頁面。':n===3?'請勿轉寄確認連結，離開前請關閉此頁面。':'請勿在群組張貼信箱、帳號、連結或畫面截圖。');
+
   pages.forEach(el=>el.hidden=el.id!==id);
   steps.forEach((el,k)=>{
     el.classList.toggle('past',k+1<n);
@@ -430,16 +515,23 @@ function updateSchool(s){
   all('.schoolName').forEach(el=>el.textContent=s?.name||'');
   all('.district').forEach(el=>el.textContent=s?.district||'');
 }
+
+const fields={payee:'payee',bankCode:'bankCode',accountValue:'account',bank:'bank',branch:'branch'};
 function forget(){
-  clearTimeout(timer);clearInterval(clock);session='';ticket='';proposal=null;record=null;deadline=0;
-  txt('emailHint','');txt('taxHint','');txt('helpMessage','');txt('copyHelp','複製私訊內容');
-  show('lostBox',false);$('unsure').setAttribute('aria-expanded','false');
-  txt('sentDetail','');
-  selected=null;updateSchool(null);
+  epoch++;clearTimeout(timer);clearInterval(clock);deadline=0;record=null;selected=null;updateSchool(null);
+  ticket=invite=session=chosen=hint=proposed='';
+  for(const id of ['newEmail','tax','account','website']){$(id).value='';$(id).removeAttribute('aria-invalid')}
+  for(const id of ['taxFinal','mailFinal','emailHint','destination','sentTo','proofError','mailError','taxError','email',...Object.keys(fields)])txt(id,'');
+  $('reviewFields').replaceChildren();
+}
+function issue(code,retry=false){
+  if(!retry)forget();
+  page('problem',2);txt('problemTitle',retry?'暫時無法開啟':'請重新核對');
+  txt('problemText',message[code]||message.EXPIRED);show('retryOpen',retry);
 }
 function home(){
   if(busy)return;
-  forget();$('q').value='';$('district').value='';page('find',1);
+  forget();txt('doneText','');$('q').value='';$('district').value='';page('find',1);
   show('reconnect',false);show('clear',false);show('matches',false);show('samples',demo);
   if(!ready)load();else {filter();$('q').focus({preventScroll:true})}
 }
@@ -453,7 +545,7 @@ all('.home,#restart,#exit').forEach(b=>b.onclick=home);
 function fontSize(large){
   document.documentElement.classList.toggle('large',large);
   $('bigger').setAttribute('aria-pressed',String(large));txt('bigger',large?'標準字體':'放大字體');
-  
+
 }
 $('bigger').onclick=()=>{
   const large=!document.documentElement.classList.contains('large');
@@ -480,7 +572,7 @@ function filter(explicit=false,more=false){
   show('clear',!!raw);show('matches',false);show('samples',demo&&!raw&&!district);show('tip',!q||q.length<2);
   $('results').replaceChildren();
   if(!ready||stage!=='find')return;
-  if(q.length<2){txt('tip',explicit||q?'請輸入至少 2 個字再搜尋。':isAdmin?'請確認園名及行政區。':'不必先填統一編號或原來的信箱。');if(explicit)$('q').focus();return;}
+  if(q.length<2){txt('tip',explicit||q?'請輸入至少 2 個字再搜尋。':'不必先填統一編號或原來的信箱。');if(explicit)$('q').focus();return;}
   const found=index.filter(r=>(!district||r.district===district)&&(r.key.includes(q)||(simple.length>=2&&r.alias.includes(simple))));
   const rank=r=>r.text===q?0:r.alias.startsWith(simple)?1:2;
   found.sort((a,b)=>rank(a)-rank(b));
@@ -511,36 +603,10 @@ $('clear').onclick=()=>{$('q').value='';filter();$('q').focus()};
 $('search').onsubmit=e=>{e.preventDefault();if(!composing){if(!ready&&!loading)load();else filter(true)}};
 $('more').onclick=()=>{const i=limit;limit+=7;filter(false,true);$('results').children[i]?.focus()};
 all('.chip').forEach(el=>el.onclick=()=>{$('q').value=el.textContent;filter()});
-$('repick').onclick=()=>{if(!busy){forget();page('find',1);filter();$('q').focus()}};
+$('repick').onclick=()=>{if(!busy){forget();page('find',1);if(!ready)load();else filter();$('q').focus()}};
 $('reload').onclick=()=>load();
 
-async function network(fn,arg){
-
-  if(!okURL||!['listSchools','sendLink','getSchoolHint'].includes(fn))return {code:'SETUP',v:1};
-  const controller=new AbortController(), t=setTimeout(()=>controller.abort(),15000);
-  const opts={signal:controller.signal,credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',cache:'no-store'};
-  try{
-    let url=endpoint;
-    if(fn==='listSchools')url+='?api=directory';
-    else Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(arg)});
-    const res=await fetch(url,opts);
-    if(!res.ok)throw Error('HTTP');
-    return await res.json();
-  }finally{clearTimeout(t)}
-}
-function ask(fn,arg){
-
-  return new Promise(resolve=>{
-    const t=setTimeout(()=>resolve({code:'NETWORK'}),18000);
-    network(fn,arg).then(r=>resolve(r&&r.v===1&&r.code?r:{code:'UNAVAILABLE'})).catch(()=>resolve({code:'NETWORK'})).finally(()=>clearTimeout(t));
-  });
-}
-function alternative(id){
-  const on=!demo&&!native&&okURL;
-  if(id==='native')show('nativeRow',on);
-  show(id,on);if(on)$(id).href=endpoint;
-}
-const DIR_KEY='preschool-directory-v1';
+const DIR_KEY='preschool-directory-v4';
 function readNames(){
   try{
     const x=JSON.parse(sessionStorage.getItem(DIR_KEY)||'null');
@@ -552,122 +618,187 @@ function readNames(){
 function remember(names){
   try{sessionStorage.setItem(DIR_KEY,JSON.stringify({version:endpoint,expires:Date.now()+180000,names}))}catch(_){}
 }
+async function ask(action,arg={}){
+  
+  if(!okURL)return {code:'SETUP'};
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const dir=action==='directory',url=endpoint+(dir?'?api=directory':'');
+    const opts={signal:controller.signal,redirect:'follow',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'};
+    if(!dir)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({v:4,action,...arg})});
+    const resp=await fetch(url,opts);
+    if(!resp.ok)throw Error('HTTP');
+    const result=await resp.json();
+    return result&&result.v===(dir?1:4)&&result.code?result:{code:'UNAVAILABLE'};
+  }catch(_){return {code:'NETWORK'}}finally{clearTimeout(timeout)}
+}
 async function load(){
   if(loading)return;
   loading=true;show('reconnect',false);
-  if(!ready){
-    try{
-      const prior=native?null:readNames();
-      if(prior){prepare(prior);loading=false;return}
-      
-    }catch(_){}
-  }
-  const initial=!ready;
-  if(initial){$('searchBtn').disabled=true;announce('正在載入園名，您可以先輸入關鍵字…',true)}
-  const r=await ask('listSchools');
-  loading=false;$('searchBtn').disabled=false;
-  if(r.code==='DIRECTORY'){
-    try{
-      // 更新名單時保留已選的園所。後端寄信時仍會重讀原表。
-      if(!ready||JSON.stringify(index.map(r=>[r.district,r.name]))!==JSON.stringify(r.schools)) prepare(r.schools);
-      remember(r.schools);
-      if(stage==='find')announce();
-      return;
-    }catch(_){}
-  }
-  if(stage!=='find')return;
-  if(ready){
-    txt('status','暫時無法更新園名，您仍可搜尋原有名單。寄信時會重新核對登記資料。');
-    $('status').classList.remove('loading');
-  }else{
-    announce(r.code==='NETWORK'?'目前無法載入園名。請按「重新載入」，或改用備用入口。如顯示需要存取權，請洽承辦人。':message[r.code]||'無法載入園名，請重新連線。');
-  }
-  show('reconnect');alternative('fallback');
+  try{
+    const cache=!demo&&readNames();
+    if(cache){try{prepare(cache);return}catch(_){}}
+    announce('正在載入園名，您可以先輸入關鍵字…',true);
+    const response=await ask('directory');
+    if(stage!=='find')return;
+    if(response.code!=='DIRECTORY')throw Error('NAMES');
+    prepare(response.schools);if(!demo)remember(response.schools);
+  }catch(_){show('reconnect');announce('園名暫時無法載入。請確認網路後，再按「重新載入園名」。')}
+  finally{loading=false}
 }
-function choose(r){
-  if(busy||stage!=='find')return;
-  selected={district:r.district,name:r.name};updateSchool(selected);
-  show('schoolPrompt',!isAdmin);
-  show('lostBox',false);show('demoDirect',demo);show('masked',false);show('canReceive',false);
-  txt('helpMessage','您好，我們是'+r.district+'的'+r.name+'，需要確認領據寄送資料，無法使用原信箱，請協助提供本園專屬連結，謝謝！');
-  page('send',2);
-  if(!isAdmin)hint();
+function pending(on,label=''){
+  busy=on;
+  $('restart').disabled=on;
+  all('main section:not([hidden]) button, main section:not([hidden]) input').forEach(el=>el.disabled=on);
+  document.querySelector('main').setAttribute('aria-busy',String(on));announce(on?label:'',on);
 }
-async function hint(){
-  if(!selected||stage!=='send'||isAdmin||busy)return;
-  const school=selected;
-  $('mailBtn').disabled=true;show('retryHint',false);show('mailBtn');
-  txt('mailBtn','正在查詢信箱…');announce('正在讀取本園的信箱提示，請稍候。',true);
-  const r=await ask('getSchoolHint',{v:1,action:'hint',...school});
-  if(school!==selected||stage!=='send')return;
-  announce();txt('mailBtn','寄送驗證信');$('mailBtn').prepend(ico('mail'));
-  if(r.code!=='HINT'||!r.emailHint||!r.taxHint){
-    show('mailBtn',false);show('retryHint',true);failure(r);return;
+function error(r){
+  if(['EXPIRED','STALE'].includes(r.code))return issue(r.code);
+  if(r.code==='WAIT')return announce('請先查看信箱。若還沒收到，請等 '+(Number(r.seconds)||120)+' 秒後重試。');
+  announce(message[r.code]||message.UNAVAILABLE);
+}
+function mailChoice(which){
+  chosen=which;
+  $('useOld').setAttribute('aria-pressed',String(which==='old'));
+  txt('useOld',which==='old'?'✓ 已選原信箱':'使用原信箱');
+  $('oldBox').classList.toggle('chosen',which==='old');
+  $('otherBox').classList.toggle('chosen',which==='new');
+  $('newEmail').removeAttribute('aria-invalid');txt('mailError','');
+}
+function mailOptions(r){
+  show('loadingHint',false);show('chooseMail');show('retryHint',false);
+  hint=(invite?r.email:r.emailHint)||'';
+  const old=!!(r.hasEmail&&hint);
+  show('oldBox',old);
+  txt('oldLabel',invite?'原登記信箱':'原登記信箱（部分隱藏）');
+  txt('emailHint',hint);txt('newLabel',old?'或填入新信箱':'請填入收件信箱');
+  txt('sendIntro',old?'請選擇原信箱，或直接填入貴園現在能收信的信箱。':'目前沒有可用的原信箱，請填入貴園能收信的信箱。');
+  txt('newNote',invite?'使用專屬連結仍須收信確認，不必再輸入存摺帳號。':'使用新信箱時，收信後請用園所存摺上的完整帳號核對身分。');
+  mailChoice(old?'':'new');
+}
+async function choose(row){
+  const seq=++epoch;
+  selected={name:row.name,district:row.district};updateSchool(selected);page('send',2);
+  txt('sendIntro','請先確認上方園名。');show('chooseMail',false);show('loadingHint');show('retryHint',false);$('mailBtn').disabled=true;
+  const r=await ask('hint',selected);
+  if(seq!==epoch||stage!=='send')return;
+  $('mailBtn').disabled=false;
+  if(r.code==='HINT')mailOptions(r);
+  else {show('loadingHint',false);show('retryHint');error(r)}
+}
+$('retryHint').onclick=()=>choose(selected);
+$('useOld').onclick=()=>{$('newEmail').value='';mailChoice('old');announce()};
+$('newEmail').oninput=()=>{mailChoice('new');announce()};
+$('chooseMail').onsubmit=e=>{
+  e.preventDefault();if(busy||!selected||!chosen){if(!chosen)announce('請先按「使用原信箱」，或填入新信箱。');return}
+  proposed=chosen==='old'?'':$('newEmail').value.normalize('NFKC').trim();
+  if(chosen==='new'&&(!/^[^\s@,;<>]+@(?:[^\s@,;<>.]+\.)+[^\s@,;<>.]+$/.test(proposed)||proposed.length>254)){
+    txt('mailError','請填寫完整信箱，包含 @ 及後面的網址。');$('newEmail').setAttribute('aria-invalid','true');$('newEmail').focus();return;
   }
-  txt('emailHint',r.emailHint);txt('taxHint',r.taxHint);
-  show('masked');show('canReceive');$('mailBtn').disabled=false;
-}
-$('retryHint').onclick=hint;
-$('unsure').onclick=()=>{
-  const open=$('lostBox').hidden;
-  show('lostBox',open);$('unsure').setAttribute('aria-expanded',String(open));
-  if(open){$('lostBox').focus({preventScroll:true});$('lostBox').scrollIntoView({block:'nearest'})}
+  txt('destinationType',chosen==='old'?$('oldLabel').textContent:'新信箱');
+  txt('destination',proposed||hint);page('confirmAddress',2);
 };
-function copyText(id,button){
-  const el=$(id),val=el.value||el.textContent;
-  if(!val)return;
-  function fallback(){
-    if(el.select)el.select();else{const range=document.createRange();range.selectNodeContents(el);const selection=getSelection();selection.removeAllRanges();selection.addRange(range)}
-    try{if(document.execCommand('copy')){txt(button,'已複製');return}}catch(_){}
-    txt(button,'請長按上方文字複製');
+$('backAddress').onclick=$('changeAddress').onclick=()=>{if(!busy){clearInterval(clock);page('send',2)}};
+async function send(){
+  if(busy||!selected||!chosen||!['confirmAddress','sent'].includes(stage))return;
+  const seq=epoch;pending(true,'正在寄送確認信，請稍候…');
+  const r=await ask('request',{...selected,email:proposed,invite,website:$('website').value});
+  pending(false);if(seq!==epoch)return;
+  if(r.code!=='SENT')return error(r);
+  page('sent',2);txt('sentLabel','確認信已寄到'+(proposed?'新信箱':'原信箱'));txt('sentTo',proposed||hint);
+  clearInterval(clock);const until=Date.now()+1000*(r.seconds||120);
+  function refresh(){
+    const n=Math.max(0,Math.ceil((until-Date.now())/1000));
+    $('resend').disabled=n>0;txt('resend',n?n+' 秒後可重寄':'重新寄送');
+    if(!n)clearInterval(clock);
   }
-  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>txt(button,'已複製')).catch(fallback);
-  else fallback();
+  clock=setInterval(refresh,1000);refresh();
 }
-$('copyHelp').onclick=()=>copyText('helpMessage','copyHelp');
-function pending(value,label){
-  busy=value;$('restart').disabled=value;
-  all('section:not([hidden]) button:not(.help-lost),section:not([hidden]) input').forEach(el=>el.disabled=value);
-  document.querySelector('main').setAttribute('aria-busy',String(value));announce(value?label:'',value);
+$('confirmMail').onclick=$('resend').onclick=send;
+function displayRecord(r){
+  if(!r.session)return issue('UNAVAILABLE');
+  forget();session=r.session;record=r;selected={name:r.name,district:r.district};updateSchool(selected);
+  $('tax').value=r.tax||'';txt('email',r.email);show('zeroNote',!!r.padded);show('bankNote',!!r.bankPadded);show('doneBefore',!!r.confirmed);
+  for(const [id,key] of Object.entries(fields))txt(id,String(r[key]??'').trim()||'原表未填');
+  page('edit',3);
+  const life=(Number(r.seconds)||1200)*1000;
+  deadline=Date.now()+life;timer=setTimeout(expire,life);
 }
-function failure(r,sending=false){
-
-  let text=message[r.code]||message.UNAVAILABLE;
-  if(r.code==='WAIT')text='寄信申請太頻繁，請先查收最近一封信。約 '+(Number(r.seconds)||120)+' 秒後可再試。';
-  if(sending&&r.code==='NETWORK')text='尚未收到寄送結果。請先查看信箱，2 分鐘後仍沒收到再重試。';
-  if(r.code==='NETWORK'||r.code==='UNAVAILABLE')alternative('native');
-  announce(text);
+function expire(){if(session&&!busy)issue('EXPIRED')}
+async function openLink(){
+  if(busy||!ticket)return;
+  const seq=epoch;const help=ticket.startsWith('h.');
+  page('opening',help?2:3,false);pending(true);
+  const r=await ask(help?'invite':'open',{token:ticket});pending(false);
+  if(seq!==epoch)return;
+  if(help&&r.code==='INVITE'){
+    invite=ticket;ticket='';selected={name:r.name,district:r.district};updateSchool(selected);
+    page('send',2);$('mailBtn').disabled=false;mailOptions(r);return;
+  }
+  if(!help&&r.code==='OPEN')return displayRecord(r);
+  if(!help&&r.code==='PROVE'){
+    $('proveBtn').disabled=false;
+    selected={name:r.name,district:r.district};updateSchool(selected);page('prove',3);return;
+  }
+  issue(r.code,['NETWORK','BUSY','UNAVAILABLE'].includes(r.code));
 }
-function startCounter(sec){
-  clearInterval(clock);let until=Date.now()+1000*sec;
-  function tick(){const n=Math.max(0,Math.ceil((until-Date.now())/1000));$('resend').disabled=n>0||busy;
-    txt('resend',n?'可在 '+n+' 秒後重寄':'重新寄送');if(!n)clearInterval(clock)}
-  if(sec)clock=setInterval(tick,1000);tick();
-}
-function sent(changed,sec){
-  const school=selected?.name||'貴園';
-  const target=changed?proposal.email:$('emailHint').textContent;
-  if(changed){forget();page('sent',3)}else page('sent',2);
-  txt('sentTitle',changed?'尚未完成，請到新信箱收信':demo?'模擬驗證信已寄出':'驗證信已寄出');
-  txt('sentDetail',changed?'請到 '+target+' 點開驗證信，按「確認新信箱並儲存」，才會更新本次資料。':'請到「'+school+'」的信箱 '+target+' 收信。');
-  txt('checkSpam',changed?'若新信箱填錯，請重新開啟本園資料再修改。':'沒看到信件？請先查看垃圾郵件匣。重新寄送後，請使用最新連結。');
-  show('demoOpen',demo);show('resend',!changed&&!demo);
-  if(!changed&&!demo)startCounter(sec||120);
-  if(changed)timer=setTimeout(()=>{if(stage==='sent')txt('sentDetail','請到新信箱點開驗證信，確認後才會更新本次資料。')},120000);
-
-}
-async function requestMail(){
-  if(!selected||busy||isAdmin||!['send','sent'].includes(stage)||!$('emailHint').textContent)return;
-  const id=epoch;
-  pending(true,'正在寄送驗證信，請稍候…');
-  const r=await ask('sendLink',{v:1,action:'request',district:selected.district,name:selected.name,website:$('website').value});
-  if(id!==epoch)return;pending(false);
-  if(r.code==='SENT')sent(false,r.seconds);else failure(r,true);
-}
-$('mailBtn').onclick=requestMail;$('resend').onclick=requestMail;
-window.addEventListener('pagehide',()=>{epoch++;forget()});
+$('retryOpen').onclick=openLink;
+$('proofForm').onsubmit=async e=>{
+  e.preventDefault();if(busy||!ticket)return;
+  const account=$('account').value.normalize('NFKC').replace(/[\s-]/g,'');
+  if(!/^\d+$/.test(account)){txt('proofError','請輸入存摺上的完整數字帳號。');$('account').focus();return}
+  const seq=epoch;pending(true,'正在核對帳號…');txt('proofError','');
+  const r=await ask('prove',{token:ticket,account});$('account').value='';pending(false);
+  if(seq!==epoch)return;
+  if(r.code==='OPEN')return displayRecord(r);
+  if(r.code==='MISMATCH'){
+    const n=Number(r.remaining);$('account').value='';
+    txt('proofError',n>0?'帳號不符，請查看存摺後再試。還可試 '+n+' 次。':'帳號不符。請私訊承辦人，索取專屬連結。');
+    $('proveBtn').disabled=!n;if(n>0)$('account').focus();return;
+  }
+  error(r);
+};
+$('record').onsubmit=e=>{
+  e.preventDefault();if(!record||busy||!session)return;
+  if(Date.now()>=deadline)return expire();
+  const tax=$('tax').value.normalize('NFKC').trim();
+  if(!/^\d{8}$/.test(tax)||tax==='00000000'){$('tax').setAttribute('aria-invalid','true');txt('taxError','請輸入 8 碼數字，開頭的 0 也要保留。');$('tax').focus();return}
+  $('tax').removeAttribute('aria-invalid');txt('taxError','');$('tax').value=tax;
+  txt('taxFinal',tax);txt('mailFinal',record.email);
+  const clone=$('readFields').cloneNode(true);
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  $('reviewFields').replaceChildren(...clone.children);page('review',3);
+};
+$('backEdit').onclick=()=>{if(!busy)page('edit',3)};
+$('commit').onclick=async()=>{
+  if(!session||busy||stage!=='review')return;
+  if(Date.now()>=deadline)return expire();
+  const seq=epoch;pending(true,'正在儲存確認結果，請勿關閉頁面…');
+  const r=await ask('save',{session,tax:$('taxFinal').textContent,confirm:true});pending(false);
+  if(seq!==epoch)return;
+  if(['CONFIRMED','ALREADY'].includes(r.code)){
+    forget();page('done',4);
+    txt('doneText',demo?'試用完成。這次只使用模擬資料，不會寄出領據。':'謝謝您的協助。領據將另行寄到您剛確認的信箱，現在可以關閉此頁面。');return;
+  }
+  if(Date.now()>=deadline)return expire();
+  error(r);
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&Date.now()>=deadline)expire()});
+window.addEventListener('pagehide',()=>forget());
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-load();
+const fragment=location.hash;
+if(fragment){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){location.hash=''}}
+
+if(!demo&&fragment){
+  const match=/^#t=([vh]\.[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{43})$/.exec(fragment);
+  if(match){
+    ticket=match[1];
+    if(document.visibilityState==='hidden'){
+      page('opening',ticket[0]==='h'?2:3,false);
+      document.addEventListener('visibilitychange',()=>{if(ticket&&!document.hidden)openLink()},{once:true});
+    }else openLink();
+  }else issue('EXPIRED');
+}else load();
 })();
 
 </script>
