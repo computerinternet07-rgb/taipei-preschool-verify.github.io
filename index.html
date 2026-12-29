@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gjUlad0dzzy2GlXSL0/vH5RO6EnoWlC/bMf8QkwWaM4='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TqjdgttLnfxMn1tmKxDjTZJvqw273s4DvacBqTWaXLs='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://script.google.com" crossorigin="anonymous">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin="anonymous">
 <meta name="gas-endpoint" content="https://script.google.com/macros/s/AKfycbxxtpkWz2GIn-7xL6pv-BkhPISL1jxj91S4cQAIYT5vjtPczhBn27ex7FsPw0V9QkcHIA/exec">
@@ -219,16 +219,16 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 @media(max-width:380px){html.large .step{font-size:.74rem}}
 @media(max-width:330px){html.large .step{font-size:.66rem}.hero>svg{display:none}}
 #demoBar{margin:0 0 12px}
-#send .school,#prove .school,#edit .school{margin-bottom:14px}
+#send .school,#edit .school{margin-bottom:14px}
 #review .school{margin:12px 0}
 .address,#mailFinal,#taxFinal,.facts dd{display:block;color:var(--ink);line-height:1.5;font-size:1.17rem;font-weight:750;overflow-wrap:anywhere;min-width:0;white-space:normal}
 .address,#mailFinal{font-family:Arial,"Microsoft JhengHei",sans-serif}
 #chooseMail .well{border:2px solid #c4d2e7;background:#f7faff;margin-top:14px}
 #chooseMail .well.chosen{border-color:var(--action);background:#edf4ff}
-#useOld,#retryHint,#reconnect,#demoOpen,#demoDirect{margin-top:12px}
+#useOld,#retryHint,#reconnect,#demoOpen{margin-top:12px}
 #useOld[aria-pressed=true]{background:var(--action);color:white}
 #newNote{margin-top:7px}
-#proofForm,#record{margin-top:16px}
+#record{margin-top:16px}
 #record h3{margin-top:20px}
 #tax{max-width:18rem}
 .facts{display:grid;gap:0;margin:12px 0 0;border:1.5px solid #c4d2e7;border-radius:13px;overflow:hidden}
@@ -237,10 +237,10 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 .facts div:nth-child(odd){background:#f6f9fd}
 .facts dt{color:#3b5577}
 .facts dd{margin:0;font-variant-numeric:tabular-nums}
-#account,#accountValue{letter-spacing:.05em;font-variant-numeric:tabular-nums}
+#account,#accountFinal{letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #confirmAddress .well,#sent .well:not(.warm){border-left:5px solid var(--action)}
-#send .actions,#prove .actions{margin-top:15px}
-#send #demoDirect,#sent #demoOpen{background:#834904;color:white;border-color:#834904}
+#send .actions{margin-top:15px}
+#sent #demoOpen{background:#834904;color:white;border-color:#834904}
 #reviewFields+#status{margin-top:8px}
 #status.loading:not(:empty){margin-top:12px}
 #tip{padding-top:12px}
@@ -255,12 +255,45 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 .facts div{grid-template-columns:7.7rem minmax(0,1fr);gap:.55rem}
 .facts dt{font-size:1rem;font-weight:650}
 .facts dd small{font-size:.95rem;line-height:1.55;font-weight:500;display:block;color:#455e7e;margin-top:3px}
-#accountValue,#bankCode{font-variant-numeric:tabular-nums;font-family:Arial, sans-serif;overflow-wrap:anywhere}
+#accountFinal,#bankCode{font-variant-numeric:tabular-nums;font-family:Arial, sans-serif;overflow-wrap:anywhere}
 #newEmail{font-family:Arial,"Microsoft JhengHei",sans-serif}
-#sampleAccount{font-variant-numeric:tabular-nums}
 #sentTo,#emailHint,#email,#destination{margin-top:.2em}
 @media(max-width:740px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:380px){html.large .facts dd{font-size:1.02rem}html.large #accountValue{letter-spacing:.02em}}
+@media(max-width:380px){html.large .facts dd{font-size:1.02rem}html.large #accountFinal{letter-spacing:.02em}}
+/* Use wrapping fields for long official names, including at larger text sizes. */
+#record h3{color:var(--deep);padding:16px 0 0;border-top:1px solid #bed0e4;margin-top:22px}
+.record-line{margin-top:17px}
+.record-line input,.record-line textarea{display:block;width:100%;min-width:0}
+.record-line textarea{
+  resize:vertical;min-height:var(--tap);overflow-y:auto;
+  color:var(--ink);border:2px solid var(--edge);border-radius:var(--rad);
+  font:inherit;font-size:1.1rem;line-height:1.48;padding:11px 14px;
+  background:#fff;scroll-margin-block:1rem;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.record-line textarea:focus{border-color:var(--action);outline:3px solid #082e64;outline-offset:3px;box-shadow:0 0 0 3px #ffcf59}
+.record-line :is(input,textarea)[aria-invalid=true]{border-color:#b92d32}
+.record-line :is(input,textarea):disabled{opacity:.7}
+#account,#bankCode,#accountFinal,#bankCodeFinal{letter-spacing:.03em;font-variant-numeric:tabular-nums;font-weight:700}
+#bankCode{max-width:18rem}
+.keep{margin:0 0 8px;background:#f2f7ff;border-left:4px solid #2663b6;padding:10px 14px;border-radius:6px;color:#25486e}
+.keep b{letter-spacing:.04em;font-size:1.07rem}
+#changeSummary{margin-top:20px;font-weight:650;color:var(--ink)}
+.facts div.changed{background:#fff8e3;border-left:5px solid #d69419;padding-left:11px}
+.changed dt span{display:block;width:fit-content;margin-top:4px;padding:2px 8px;background:#ffdf90;color:#623d00;border-radius:6px;font-size:.9rem;font-weight:700}
+.facts dd small{font-size:.93rem}
+.facts dd .keep-label{display:block;color:#3c587a;font-size:1rem;font-weight:500}
+#done .desc strong{font-size:1.1rem}
+#demoUnlock{background:#834904;color:white}
+@media(max-width:740px){
+ .changed dt{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+ .changed dt span{margin-top:0}
+ .facts div.changed{padding-left:7px}
+}
+@media(max-width:380px){
+ .record-line :is(input,textarea){padding-inline:9px}
+ #account,#bankCode,#accountFinal,#bankCodeFinal{letter-spacing:0}
+ #tax{letter-spacing:.025em}
+}
 
 </style>
 </head>
@@ -377,7 +410,7 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 <label for="newEmail" id="newLabel">或填入新信箱</label>
 <input type="email" dir="ltr" id="newEmail" placeholder="請填新信箱" autocomplete="off" maxlength="254" inputmode="email" spellcheck="false" autocapitalize="none" aria-describedby="mailError newNote">
 <div id="mailError" class="invalid" role="alert"></div>
-<p id="newNote">使用新信箱時，收信後請用園所存摺上的完整帳號核對身分。</p>
+<p id="newNote">請填寫能收到領據的信箱，不必輸入原信箱。</p>
 </div>
 <div class="trap" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off" aria-label="保留空白"></div>
 <div class="actions"><button type="submit" class="btn" id="mailBtn">下一步，核對信箱 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
@@ -401,52 +434,69 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 <div class="actions"><button id="resend" class="text-btn">重新寄送</button><button class="btn secondary" id="changeAddress">改用其他信箱</button></div>
 </section>
 <section id="opening" tabindex="-1" hidden><h2 class="loading" id="openingTitle">正在開啟資料…</h2></section>
-<section id="prove" tabindex="-1" hidden>
-<div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
-<h2>請用園所存摺核對身分</h2>
-<p class="desc">您選擇了新信箱。為保護園所資料，請查看貴園收款用的存摺，輸入完整帳號。</p>
-
-<form id="proofForm" autocomplete="off" novalidate>
-<label for="account">園所存摺帳號</label>
-<input id="account" inputmode="numeric" maxlength="50" autocomplete="off" aria-describedby="proofNote proofError">
-<p class="desc" id="proofNote">請保留開頭的 0。請勿輸入密碼、提款卡卡號或驗證碼。</p>
-<div id="proofError" class="invalid" role="alert"></div>
-<div class="actions"><button class="btn" id="proveBtn">核對帳號，查看資料 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
-</form>
-<p class="well warm">找不到存摺或帳號不符時，請私訊承辦人，提供園名和行政區，索取專屬連結。請勿在群組提供帳號。</p>
-</section>
 <section id="edit" tabindex="-1" hidden>
 <div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
 <h2>請核對以下資料</h2>
-<p class="well" id="doneBefore" hidden>貴園先前已完成確認。如資料有變動，請再次核對後送出。</p>
+<p class="desc">只要修改有錯的欄位。全部正確，請直接按「下一步，最後核對」。</p>
+<p class="well warm" id="doneBefore" hidden>已開放重新填寫。這次送出後，資料會再次鎖定。</p>
 <div class="well"><span>領據寄送信箱</span><strong id="email" dir="ltr" class="address"></strong></div>
 <form id="record" autocomplete="off" novalidate>
-<label for="tax">統一編號 <span class="soft">（8 碼，可直接修改）</span></label>
-<input id="tax" inputmode="numeric" maxlength="12" autocomplete="off" aria-describedby="taxError zeroNote">
+<div class="record-line">
+<label for="tax">統一編號 <span class="soft">8 碼</span></label>
+<input id="tax" type="text" inputmode="numeric" maxlength="24" autocomplete="off" aria-describedby="taxError zeroNote">
 <div id="taxError" class="invalid" role="alert"></div>
-<p id="zeroNote" class="desc" hidden>原資料不足 8 碼，已在前面補 0。請再核對一次。</p>
-<h3>請逐項核對收款資料</h3>
-<dl class="facts" id="readFields">
-<div><dt>受款人</dt><dd id="payee"></dd></div>
-<div><dt>金融機構代號</dt><dd><span id="bankCode"></span><small id="bankNote" hidden>原表代號不足 7 碼，已在前面補 0，僅供核對。</small></dd></div>
-<div><dt>帳號</dt><dd><span id="accountValue"></span><small>原表帳號以數字儲存，開頭可能省略 0，請對照存摺。</small></dd></div>
-<div><dt>金融機構名稱</dt><dd id="bank"></dd></div>
-<div><dt>分行</dt><dd id="branch"></dd></div>
-</dl>
-<p class="well warm">如果收款資料有誤，請先不要送出。請私訊承辦人，等資料修正後再核對。</p>
+<p id="zeroNote" class="desc" hidden>原資料不足 8 碼，已在前面補 0，請再核對一次。</p>
+</div>
+<h3>收款資料</h3>
+<div class="record-line">
+<label for="payee">受款人</label>
+<p class="keep" hidden id="payeeHint"></p>
+<textarea id="payee" rows="1" maxlength="120" autocomplete="off" aria-describedby="payeeHint payeeError" spellcheck="false"></textarea>
+<div id="payeeError" class="invalid" role="alert"></div>
+</div>
+<div class="record-line">
+<label for="bankCode">金融機構代號 <span class="soft">7 碼</span></label>
+<input id="bankCode" type="text" inputmode="numeric" maxlength="24" autocomplete="off" aria-describedby="bankCodeError bankNote">
+<div id="bankCodeError" class="invalid" role="alert"></div>
+<p id="bankNote" class="desc" hidden>原資料不足 7 碼，已在前面補 0，請再核對一次。</p>
+</div>
+<div class="record-line">
+<label for="account">收款帳號</label>
+<p class="keep" hidden id="accountHint"></p>
+<input type="text" id="account" inputmode="numeric" maxlength="50" autocomplete="off" aria-describedby="accountHint accountError accountNote">
+<div id="accountError" class="invalid" role="alert"></div>
+<p class="desc" id="accountNote">請對照存摺，開頭的 0 也要保留。</p>
+</div>
+<div class="record-line">
+<label for="bank">金融機構名稱</label>
+<textarea id="bank" rows="1" maxlength="80" autocomplete="off" aria-describedby="bankError" spellcheck="false"></textarea>
+<div id="bankError" class="invalid" role="alert"></div>
+</div>
+<div class="record-line">
+<label for="branch">分行 <span class="soft">沒有分行可留空</span></label>
+<textarea id="branch" rows="1" maxlength="80" autocomplete="off" aria-describedby="branchError" spellcheck="false"></textarea>
+<div id="branchError" class="invalid" role="alert"></div>
+</div>
 <div class="actions"><button type="button" class="text-btn home">離開並清除資料</button><button type="submit" class="btn" id="save">下一步，最後核對 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
 </form>
 </section>
 <section id="review" tabindex="-1" hidden>
 <h2>送出前，請再核對一次</h2>
 <div class="school"><span class="tag district"></span><strong class="schoolName"></strong></div>
-<div class="well review-grid"><span>統一編號</span><b id="taxFinal"></b><span>領據將寄到</span><b id="mailFinal" class="address" dir="ltr"></b></div>
+<div class="well review-grid"><span>領據將寄到</span><b id="mailFinal" class="address" dir="ltr"></b></div>
+<p id="changeSummary" class="desc"></p>
 <dl class="facts" id="reviewFields"></dl>
-<p class="desc">如有錯誤，請先返回檢查。全部正確再按「確認送出」。</p>
-<div class="actions"><button class="text-btn" id="backEdit">返回檢查</button><button class="btn" id="commit"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg> 確認送出</button></div>
+<p class="well warm"><strong>送出後即鎖定，無法自行修改。</strong><br>如有錯誤，請按「返回修改」。</p>
+<div class="actions"><button class="text-btn" id="backEdit">返回修改</button><button class="btn" id="commit"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg> 確認送出</button></div>
 </section>
 <section id="done" tabindex="-1" hidden><div class="center"><span class="disc ok"><svg class="ico" aria-hidden="true"><use href="#i-ok"></use></svg></span><h2>已完成確認</h2>
-<p class="desc" id="doneText">謝謝您的協助。領據將另行寄到您剛確認的信箱，現在可以關閉此頁面。</p>
+<p class="desc"><strong>資料已鎖定，不必再填寫。</strong></p>
+<p class="desc" id="doneText"></p>
+<div class="actions"><button type="button" class="btn secondary home">回到搜尋</button></div></div></section>
+<section id="locked" tabindex="-1" hidden><div class="center">
+<span class="disc ok"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span><h2>已完成確認，資料已鎖定</h2>
+<p class="desc">貴園已送出資料，不必再填寫。</p>
+<p class="well">如需更正已送出的資料，須由承辦人勾選清冊 L 欄「是否解除鎖定」後，再重新搜尋園名、收信填寫。</p>
 <div class="actions"><button type="button" class="btn secondary home">回到搜尋</button></div></div></section>
 <section id="problem" tabindex="-1" hidden><h2 id="problemTitle">連結暫時無法開啟</h2><p class="desc" id="problemText"></p><div class="actions"><button class="text-btn home">回到搜尋</button><button class="btn" id="retryOpen">再試一次</button></div></section>
 <div id="status" role="status" aria-live="polite" tabindex="-1"></div>
@@ -459,10 +509,11 @@ dialog .close:not(.btn){width:48px;border-radius:10px;background:#eef4ff;color:v
 <div id="instructions">
 <h3>1. 找園所</h3><p>輸入園名中的 2 個字，點選貴園全名。行政區可以不選。</p>
 <h3>2. 確認信箱</h3><p>原信箱能收信，就按「使用原信箱」。也可以直接填入新信箱。核對地址後寄出確認信，再請在 30 分鐘內點選信中連結。</p>
-<h3>3. 核對資料</h3><p>自行換信箱時，請用園所存摺的完整帳號核對身分。統一編號可以直接修改。收款資料有錯，請先私訊承辦人修正。開啟資料後，請在 20 分鐘內完成核對。</p>
-<h3>4. 完成</h3><p>核對無誤後按「確認送出」。看到「已完成確認」就可以關閉頁面。領據將另行寄送。</p></div>
-<h3>不記得原信箱或收不到信？</h3><p>請先看垃圾郵件匣，也可以改填新信箱。如果無法核對存摺帳號，請私訊承辦人，提供園名、行政區，索取專屬連結。點開後仍須收信確認。</p>
-<h3>資料有誤或找不到園名？</h3><p>請私訊承辦人，提供園名及行政區。請勿將信箱、帳號、統編或專屬連結張貼到群組。</p>
+<h3>3. 核對資料</h3><p>點開信中的連結後，可直接修改統一編號和收款資料。只改有錯的欄位即可。若看到部分隱藏的欄位，留空就會保留原資料。請在開啟資料後 20 分鐘內完成。</p>
+<h3>4. 完成</h3><p>按「下一步，最後核對」，檢查領據寄送信箱與所有欄位。確認無誤後按「確認送出」。看到「已完成確認」即完成，資料會鎖定。領據將另行寄送。</p></div>
+<h3>收不到信？</h3><p>請先查看垃圾郵件匣。若信箱填錯，請按「改用其他信箱」。寄出 2 分鐘後可重寄，請使用最新一封信中的連結。</p>
+<h3>找不到園名？</h3><p>請選「所有行政區」，只輸入園名中最容易辨認的兩個字。若結果很多，再選擇行政區。</p>
+<h3>輸入時發現資料有錯？</h3><p>在「核對資料」畫面直接改正即可。最後核對時，也能按「返回修改」。信箱若有誤，請回到搜尋重新選擇信箱，再收一次信。</p>
 <button type="button" class="btn close">我知道了</button></dialog>
 <script>
 'use strict';
@@ -477,22 +528,22 @@ const steps=all('.step'), pages=all('main section');
 const ico=id=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');svg.setAttribute('class','ico');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#i-'+id);svg.append(use);return svg};
 let selected=null,index=[],ready=false,loading=false,busy=false,composing=false,limit=7;
 
-let stage='find',session='',ticket='',invite='',record=null,epoch=0,timer=0,clock=0,deadline=0,chosen='',hint='',proposed='';
+let stage='find',session='',ticket='',invite='',record=null,reviewData=null,epoch=0,timer=0,clock=0,deadline=0,chosen='',hint='',proposed='';
 const demoSchools=[];
 
 const message={
 
-  SETUP:'服務尚未完成設定，請稍後再試或聯絡承辦人。',
+  SETUP:'服務尚未就緒，請稍後重新開啟網頁。',
   UNAVAILABLE:'服務暫時無法使用，請稍後再試。若剛送出資料，請重新核對結果。',
   BUSY:'目前使用人數較多，請稍候幾秒再試。',
-  QUOTA:'今日可寄送的確認信已達上限，請稍後再試或洽承辦人。',
+  QUOTA:'今日可寄送的確認信已達上限。若已收到確認信，請使用最新一封，或待額度恢復後再試。',
   DAILY:'本園或此信箱的寄信次數已達上限。請查看最近一封信，或稍後再試。',
   MAIL_ERROR:'目前無法確認信件是否寄出。請先查看信箱，2 分鐘後可重新申請。',
   STALE:'原表資料已有異動，為避免覆蓋最新紀錄，請重新搜尋園所並申請確認信。',
   EXPIRED:'連結已失效、逾時或已使用。請重新搜尋園所，並使用最新一封信件。',
-  REVIEW:'這筆登記資料需要人工核對，請循原通知方式聯絡承辦人。',
-  CONFLICT:'此統一編號需由承辦人核對，請檢查輸入內容或洽承辦人。',
-  INVALID:'請檢查統一編號及信箱格式後重試。',
+  REVIEW:'目前找不到唯一相符的園所，請回到搜尋，重新選擇行政區及完整園名。',
+  CONFLICT:'此統一編號與另一園所重複，請核對園名與統一編號後再送出。',
+  INVALID:'請核對輸入內容後再試。',
   NETWORK:'連線中斷或等待過久，無法確認處理結果。請稍後再試。'
 };
 function announce(s='',isBusy=false){
@@ -516,13 +567,18 @@ function updateSchool(s){
   all('.district').forEach(el=>el.textContent=s?.district||'');
 }
 
-const fields={payee:'payee',bankCode:'bankCode',accountValue:'account',bank:'bank',branch:'branch'};
+const fields={tax:'統一編號',payee:'受款人',bankCode:'金融機構代號',account:'收款帳號',bank:'金融機構名稱',branch:'分行'};
+const names=Object.keys(fields);
 function forget(){
-  epoch++;clearTimeout(timer);clearInterval(clock);deadline=0;record=null;selected=null;updateSchool(null);
+  epoch++;clearTimeout(timer);clearInterval(clock);deadline=0;record=reviewData=null;selected=null;updateSchool(null);
   ticket=invite=session=chosen=hint=proposed='';
-  for(const id of ['newEmail','tax','account','website']){$(id).value='';$(id).removeAttribute('aria-invalid')}
-  for(const id of ['taxFinal','mailFinal','emailHint','destination','sentTo','proofError','mailError','taxError','email',...Object.keys(fields)])txt(id,'');
+  for(const id of ['newEmail','website',...names]){$(id).value='';$(id).removeAttribute('aria-invalid')}
+  for(const id of ['mailFinal','emailHint','destination','sentTo','mailError','email','changeSummary',...names.map(k=>k+'Error')])txt(id,'');
+  for(const id of ['account','payee']){txt(id+'Hint','');show(id+'Hint',false);$(id).removeAttribute('placeholder')}
   $('reviewFields').replaceChildren();
+}
+function locked(){
+  forget();page('locked',4);
 }
 function issue(code,retry=false){
   if(!retry)forget();
@@ -549,7 +605,7 @@ function fontSize(large){
 }
 $('bigger').onclick=()=>{
   const large=!document.documentElement.classList.contains('large');
-  fontSize(large);
+  fontSize(large);fitText();
   try{localStorage.setItem('receipt-large',large?'yes':'no')}catch(_){}
 };
 try{fontSize(localStorage.getItem('receipt-large')==='yes')}catch(_){}
@@ -579,7 +635,7 @@ function filter(explicit=false,more=false){
   show('matches');show('pick',found.length>0);show('more',found.length>limit);
   txt('total',found.length?'找到 '+found.length+' 所園所':'查無符合的園所');
   if(!found.length){
-    const p=document.createElement('p');p.className='empty';p.textContent='請縮短園名或切換為「所有行政區」。若仍查無資料，請洽承辦人。';$('results').append(p);
+    const p=document.createElement('p');p.className='empty';p.textContent='請切換為「所有行政區」，並試著只輸入園名中最容易辨認的 2 個字。';$('results').append(p);
     const b=document.createElement('button');b.type='button';b.className='text-btn';b.textContent='清除條件重新搜尋';b.onclick=home;$('results').append(b);
   }
   const list=document.createDocumentFragment();
@@ -606,7 +662,7 @@ all('.chip').forEach(el=>el.onclick=()=>{$('q').value=el.textContent;filter()});
 $('repick').onclick=()=>{if(!busy){forget();page('find',1);if(!ready)load();else filter();$('q').focus()}};
 $('reload').onclick=()=>load();
 
-const DIR_KEY='preschool-directory-v4';
+const DIR_KEY='preschool-directory-v5';
 function readNames(){
   try{
     const x=JSON.parse(sessionStorage.getItem(DIR_KEY)||'null');
@@ -625,11 +681,11 @@ async function ask(action,arg={}){
   try{
     const dir=action==='directory',url=endpoint+(dir?'?api=directory':'');
     const opts={signal:controller.signal,redirect:'follow',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'};
-    if(!dir)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({v:4,action,...arg})});
+    if(!dir)Object.assign(opts,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({v:5,action,...arg})});
     const resp=await fetch(url,opts);
     if(!resp.ok)throw Error('HTTP');
     const result=await resp.json();
-    return result&&result.v===(dir?1:4)&&result.code?result:{code:'UNAVAILABLE'};
+    return result&&result.v===(dir?1:5)&&result.code?result:{code:'UNAVAILABLE'};
   }catch(_){return {code:'NETWORK'}}finally{clearTimeout(timeout)}
 }
 async function load(){
@@ -649,10 +705,11 @@ async function load(){
 function pending(on,label=''){
   busy=on;
   $('restart').disabled=on;
-  all('main section:not([hidden]) button, main section:not([hidden]) input').forEach(el=>el.disabled=on);
+  all('main section:not([hidden]) button, main section:not([hidden]) input, main section:not([hidden]) textarea').forEach(el=>el.disabled=on);
   document.querySelector('main').setAttribute('aria-busy',String(on));announce(on?label:'',on);
 }
 function error(r){
+  if(r.code==='LOCKED')return locked();
   if(['EXPIRED','STALE'].includes(r.code))return issue(r.code);
   if(r.code==='WAIT')return announce('請先查看信箱。若還沒收到，請等 '+(Number(r.seconds)||120)+' 秒後重試。');
   announce(message[r.code]||message.UNAVAILABLE);
@@ -667,13 +724,12 @@ function mailChoice(which){
 }
 function mailOptions(r){
   show('loadingHint',false);show('chooseMail');show('retryHint',false);
-  hint=(invite?r.email:r.emailHint)||'';
+  hint=r.emailHint||(invite?r.email:'')||'';
   const old=!!(r.hasEmail&&hint);
   show('oldBox',old);
-  txt('oldLabel',invite?'原登記信箱':'原登記信箱（部分隱藏）');
+  txt('oldLabel',hint.includes('•')?'原登記信箱（部分隱藏）':'原登記信箱');
   txt('emailHint',hint);txt('newLabel',old?'或填入新信箱':'請填入收件信箱');
   txt('sendIntro',old?'請選擇原信箱，或直接填入貴園現在能收信的信箱。':'目前沒有可用的原信箱，請填入貴園能收信的信箱。');
-  txt('newNote',invite?'使用專屬連結仍須收信確認，不必再輸入存摺帳號。':'使用新信箱時，收信後請用園所存摺上的完整帳號核對身分。');
   mailChoice(old?'':'new');
 }
 async function choose(row){
@@ -715,12 +771,33 @@ async function send(){
   clock=setInterval(refresh,1000);refresh();
 }
 $('confirmMail').onclick=$('resend').onclick=send;
+function fitText(){
+  if(stage!=='edit')return;
+  for(const el of all('#record textarea')){
+    el.style.height='auto';
+    el.style.height=(el.scrollHeight+4)+'px';
+  }
+}
+window.addEventListener('resize',fitText);
+function maskedValue(key){
+  return key==='account'||key==='payee'?String(record[key+'Hint']||''):'';
+}
 function displayRecord(r){
   if(!r.session)return issue('UNAVAILABLE');
   forget();session=r.session;record=r;selected={name:r.name,district:r.district};updateSchool(selected);
-  $('tax').value=r.tax||'';txt('email',r.email);show('zeroNote',!!r.padded);show('bankNote',!!r.bankPadded);show('doneBefore',!!r.confirmed);
-  for(const [id,key] of Object.entries(fields))txt(id,String(r[key]??'').trim()||'原表未填');
-  page('edit',3);
+  txt('email',r.email);show('zeroNote',!!r.padded);show('bankNote',!!r.bankPadded);show('doneBefore',!!r.reopened);
+  for(const id of names){
+    const hint=maskedValue(id);
+    $(id).value=hint?'':String(r[id]??'').trim();
+    if(!hint)continue;
+    const el=$(id+'Hint'),original=document.createElement('b');
+    original.textContent=hint;
+    const prefix=hint.startsWith('原')?'':'原'+fields[id]+' ';
+    el.replaceChildren(prefix,original,document.createElement('br'),'不變就留空。有錯再填入完整的新'+fields[id]+'。');
+    show(id+'Hint');$(id).placeholder='不變請留空';
+  }
+  show('accountNote',!maskedValue('account'));
+  page('edit',3);fitText();
   const life=(Number(r.seconds)||1200)*1000;
   deadline=Date.now()+life;timer=setTimeout(expire,life);
 }
@@ -731,56 +808,93 @@ async function openLink(){
   page('opening',help?2:3,false);pending(true);
   const r=await ask(help?'invite':'open',{token:ticket});pending(false);
   if(seq!==epoch)return;
+  if(r.code==='LOCKED')return locked();
   if(help&&r.code==='INVITE'){
     invite=ticket;ticket='';selected={name:r.name,district:r.district};updateSchool(selected);
     page('send',2);$('mailBtn').disabled=false;mailOptions(r);return;
   }
   if(!help&&r.code==='OPEN')return displayRecord(r);
-  if(!help&&r.code==='PROVE'){
-    $('proveBtn').disabled=false;
-    selected={name:r.name,district:r.district};updateSchool(selected);page('prove',3);return;
-  }
   issue(r.code,['NETWORK','BUSY','UNAVAILABLE'].includes(r.code));
 }
 $('retryOpen').onclick=openLink;
-$('proofForm').onsubmit=async e=>{
-  e.preventDefault();if(busy||!ticket)return;
-  const account=$('account').value.normalize('NFKC').replace(/[\s-]/g,'');
-  if(!/^\d+$/.test(account)){txt('proofError','請輸入存摺上的完整數字帳號。');$('account').focus();return}
-  const seq=epoch;pending(true,'正在核對帳號…');txt('proofError','');
-  const r=await ask('prove',{token:ticket,account});$('account').value='';pending(false);
-  if(seq!==epoch)return;
-  if(r.code==='OPEN')return displayRecord(r);
-  if(r.code==='MISMATCH'){
-    const n=Number(r.remaining);$('account').value='';
-    txt('proofError',n>0?'帳號不符，請查看存摺後再試。還可試 '+n+' 次。':'帳號不符。請私訊承辦人，索取專屬連結。');
-    $('proveBtn').disabled=!n;if(n>0)$('account').focus();return;
+function normalizeField(id,v){
+  const text=String(v??'').trim();
+  if(['tax','bankCode','account'].includes(id))return text.normalize('NFKC').replace(/[\s-]/g,'');
+  return text;
+}
+function problemFor(id,v){
+  if(!v&&maskedValue(id))return '';
+  if(id==='tax')return /^\d{8}$/.test(v)&&!/^0+$/.test(v)?'':'請輸入 8 碼統一編號，開頭的 0 也要保留。';
+  if(id==='bankCode')return /^\d{7}$/.test(v)&&!/^0+$/.test(v)?'':'請輸入 7 碼金融機構代號，含銀行與分行代號。';
+  if(id==='account')return /^\d{6,20}$/.test(v)&&!/^0+$/.test(v)?'':'請輸入 6 至 20 碼收款帳號，開頭的 0 也要保留。';
+  if(!v&&id!=='branch')return '請填寫'+fields[id]+'。';
+  if(v.length>(id==='payee'?120:80))return '請縮短'+fields[id]+'。';
+  if(/^[=+@-]|[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e]/.test(v.normalize('NFKC')))return '請檢查'+fields[id]+'，移除開頭符號、換行或隱藏字元。';
+  return '';
+}
+function showFieldError(id,s){
+  const el=$(id);
+  if(stage!=='edit'){page('edit',3);fitText()}
+  el.setAttribute('aria-invalid','true');txt(id+'Error',s);
+  el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
+}
+for(const id of names){
+  const el=$(id);
+  el.addEventListener('input',()=>{
+    el.removeAttribute('aria-invalid');txt(id+'Error','');
+    if(el.tagName==='TEXTAREA')fitText();
+  });
+}
+function makeReview(values){
+  txt('mailFinal',record.email);
+  const list=$('reviewFields');list.replaceChildren();
+  let changes=0;
+  for(const id of names){
+    const value=values[id],masked=maskedValue(id);
+    const prev=masked?'':normalizeField(id,record[id]);
+    const row=document.createElement('div'),key=document.createElement('dt'),cell=document.createElement('dd');
+    key.textContent=fields[id];cell.id=id+'Final';cell.textContent=value||masked||'未填';
+    if(value!==prev){
+      changes++;
+      row.className='changed';
+      const badge=document.createElement('span');
+      badge.textContent='已修改';key.append(badge);
+    }
+    if(!value&&masked){
+      const note=document.createElement('small');note.className='keep-label';
+      note.textContent='保留原'+fields[id];cell.append(note);
+    }
+    row.append(key,cell);list.append(row);
   }
-  error(r);
-};
+  txt('changeSummary',changes?'以下有 '+changes+' 個欄位已修改，請再核對標示處。':'以下 6 項資料維持原登記內容。');
+}
 $('record').onsubmit=e=>{
   e.preventDefault();if(!record||busy||!session)return;
   if(Date.now()>=deadline)return expire();
-  const tax=$('tax').value.normalize('NFKC').trim();
-  if(!/^\d{8}$/.test(tax)||tax==='00000000'){$('tax').setAttribute('aria-invalid','true');txt('taxError','請輸入 8 碼數字，開頭的 0 也要保留。');$('tax').focus();return}
-  $('tax').removeAttribute('aria-invalid');txt('taxError','');$('tax').value=tax;
-  txt('taxFinal',tax);txt('mailFinal',record.email);
-  const clone=$('readFields').cloneNode(true);
-  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-  $('reviewFields').replaceChildren(...clone.children);page('review',3);
+  const values={};
+  for(const id of names){
+    const v=normalizeField(id,$(id).value),bad=problemFor(id,v);
+    if(bad)return showFieldError(id,bad);
+    $(id).removeAttribute('aria-invalid');txt(id+'Error','');
+    $(id).value=values[id]=v;
+  }
+  reviewData=values;makeReview(values);page('review',3);
 };
-$('backEdit').onclick=()=>{if(!busy)page('edit',3)};
+$('backEdit').onclick=()=>{if(!busy){reviewData=null;page('edit',3);fitText()}};
 $('commit').onclick=async()=>{
-  if(!session||busy||stage!=='review')return;
+  if(!session||busy||stage!=='review'||!reviewData)return;
   if(Date.now()>=deadline)return expire();
-  const seq=epoch;pending(true,'正在儲存確認結果，請勿關閉頁面…');
-  const r=await ask('save',{session,tax:$('taxFinal').textContent,confirm:true});pending(false);
+  const seq=epoch;pending(true,'正在儲存並鎖定資料，請勿關閉頁面…');
+  const r=await ask('save',{session,confirm:true,...reviewData});pending(false);
   if(seq!==epoch)return;
   if(['CONFIRMED','ALREADY'].includes(r.code)){
     forget();page('done',4);
-    txt('doneText',demo?'試用完成。這次只使用模擬資料，不會寄出領據。':'謝謝您的協助。領據將另行寄到您剛確認的信箱，現在可以關閉此頁面。');return;
+    txt('doneText',demo?'試用完成，本次不會寄信。可以回到搜尋，點選同一園所試看鎖定畫面。':'領據將另行寄到您確認的信箱，現在可以關閉此頁面。');return;
   }
+  if(r.code==='LOCKED')return locked();
   if(Date.now()>=deadline)return expire();
+  if(r.code==='CONFLICT')return showFieldError('tax',message.CONFLICT);
+  if(r.code==='INVALID'&&names.includes(r.field))return showFieldError(r.field,'請核對'+fields[r.field]+'後再試。');
   error(r);
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&Date.now()>=deadline)expire()});
