@@ -6,7 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Snylx2Rlbxv++zfZdWJCENl0N8FIJkvMlQf6P7appxk='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0LxneJmc2UnT9XioSTElYdpsXkBNkB2Ph2QOolF0jck='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="preconnect" href="https://script.google.com" crossorigin="anonymous">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin="anonymous">
 <meta name="gas-endpoint" content="https://script.google.com/macros/s/AKfycbxxtpkWz2GIn-7xL6pv-BkhPISL1jxj91S4cQAIYT5vjtPczhBn27ex7FsPw0V9QkcHIA/exec">
 <title>園所資料確認｜臺北市學前教育</title>
 <style>
@@ -225,9 +227,13 @@ function prepare(schools){
     const d=norm(r[0]), s=norm(r[1]), alias=shortName(s);
     return {district:r[0],name:r[1],text:s,alias,key:d+s+' '+d+alias+' '+alias.replace(/附幼/g,'附設幼兒園')};
   });
+  const previous=$('district').value;
   $('district').length=1;
   for(const d of new Set(index.map(r=>r.district)))$('district').add(new Option(d,d));
-  ready=true;announce();filter();
+  if(previous && index.some(r=>r.district===previous))$('district').value=previous;
+  ready=true;
+  if(stage==='find') {announce();filter();}
+
 }
 function filter(explicit=false,more=false){
   if(!more)limit=7;
@@ -272,7 +278,7 @@ $('reload').onclick=()=>load();
 async function network(fn,arg){
 
   if(!okURL||!['listSchools','sendLink'].includes(fn))return {code:'SETUP',v:1};
-  const controller=new AbortController(), t=setTimeout(()=>controller.abort(),15000);
+  const controller=new AbortController(), t=setTimeout(()=>controller.abort(),22000);
   const opts={signal:controller.signal,credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',cache:'no-store'};
   try{
     let url=endpoint;
@@ -286,7 +292,7 @@ async function network(fn,arg){
 function ask(fn,arg){
 
   return new Promise(resolve=>{
-    const t=setTimeout(()=>resolve({code:'NETWORK'}),18000);
+    const t=setTimeout(()=>resolve({code:'NETWORK'}),24000);
     network(fn,arg).then(r=>resolve(r&&r.v===1&&r.code?r:{code:'UNAVAILABLE'})).catch(()=>resolve({code:'NETWORK'})).finally(()=>clearTimeout(t));
   });
 }
@@ -295,14 +301,50 @@ function alternative(id){
   if(id==='native')show('nativeRow',on);
   show(id,on);if(on)$(id).href=endpoint;
 }
+// 僅快取行政區和園名。搜尋、寄送與驗證表單均不存入裝置。
+const DIR_KEY='preschool-directory-v1';
+function readNames(){
+  try{
+    const x=JSON.parse(sessionStorage.getItem(DIR_KEY)||'null');
+    if(x&&x.version===endpoint&&x.expires>Date.now()&&Array.isArray(x.names))return x.names;
+    sessionStorage.removeItem(DIR_KEY);
+  }catch(_){}
+  return null;
+}
+function remember(names){
+  try{sessionStorage.setItem(DIR_KEY,JSON.stringify({version:endpoint,expires:Date.now()+180000,names}))}catch(_){}
+}
 async function load(){
-  if(loading)return;loading=true;show('reconnect',false);$('searchBtn').disabled=true;
-  announce('正在載入園名，您可以先輸入關鍵字…',true);
+  if(loading)return;
+  loading=true;show('reconnect',false);
+  if(!ready){
+    try{
+      const prior=readNames();
+      if(prior){prepare(prior);loading=false;return}
+      
+    }catch(_){}
+  }
+  const initial=!ready;
+  if(initial){$('searchBtn').disabled=true;announce('正在載入園名，您可以先輸入關鍵字…',true)}
   const r=await ask('listSchools');
   loading=false;$('searchBtn').disabled=false;
+  if(r.code==='DIRECTORY'){
+    try{
+      // 更新名單時保留已選的園所。後端寄信時仍會重讀原表。
+      if(!ready||JSON.stringify(index.map(r=>[r.district,r.name]))!==JSON.stringify(r.schools)) prepare(r.schools);
+      remember(r.schools);
+      if(stage==='find')announce();
+      return;
+    }catch(_){}
+  }
   if(stage!=='find')return;
-  if(r.code==='DIRECTORY'){try{prepare(r.schools);return}catch(_){}}
-  announce(r.code==='NETWORK'?'目前無法載入園名。請按「重新載入」，或改用備用入口。如顯示需要存取權，請洽承辦人。':message[r.code]||'無法載入園名，請重新連線。');show('reconnect');alternative('fallback');
+  if(ready){
+    txt('status','暫時無法更新園名，您仍可搜尋原有名單。寄信時會重新核對登記資料。');
+    $('status').classList.remove('loading');
+  }else{
+    announce(r.code==='NETWORK'?'目前無法載入園名。請按「重新載入」，或改用備用入口。如顯示需要存取權，請洽承辦人。':message[r.code]||'無法載入園名，請重新連線。');
+  }
+  show('reconnect');alternative('fallback');
 }
 function pending(value,label){
   busy=value;$('restart').disabled=value;
@@ -312,7 +354,7 @@ function pending(value,label){
 function failure(r,sending=false){
 
   let text=message[r.code]||message.UNAVAILABLE;
-  if(r.code==='WAIT')text='寄信申請太頻繁，請先查收最近一封信。約 '+(Number(r.seconds)||120)+' 秒後可再試。';
+  if(r.code==='WAIT')text='請先查看最近一封驗證信，約 '+(Number(r.seconds)||120)+' 秒後可再試。';
   if(sending&&r.code==='NETWORK')text='尚未收到寄送結果。請先查看信箱，2 分鐘後仍沒收到再重試。';
   if(r.code==='NETWORK'||r.code==='UNAVAILABLE')alternative('native');
   announce(text);
